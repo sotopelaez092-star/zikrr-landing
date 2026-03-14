@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zikrr — Marketing fur Restaurants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --warm-white: #FFFFFF;
+      --ink: #1A1714;
+      --ink-soft: #4A4540;
+      --ink-muted: #8A837C;
+      --accent: #C8452A;
+      --accent-light: #F5E8E4;
+      --border: #E8E3DC;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 200px 60px 120px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(44px, 5.5vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      color: var(--ink);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(200, 69, 42, 0.2);
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 100px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(30px, 3.5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 56px;
+      max-width: 500px;
+    }
+
+    .services-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .service-block {
+      border-radius: 20px;
+      padding: 44px 36px;
+    }
+
+    .service-block.gmb {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .service-block.insta {
+      background: var(--accent-light);
+      color: var(--ink);
+    }
+
+    .service-block h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .service-block ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-block ul li {
+      font-size: 14px;
+      line-height: 1.7;
+      padding: 6px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .service-block ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+    }
+
+    .service-block.gmb ul li { color: rgba(255,255,255,0.7); }
+    .service-block.gmb ul li::before { background: var(--accent); }
+    .service-block.insta ul li { color: var(--ink-soft); }
+    .service-block.insta ul li::before { background: var(--accent); }
+
+    /* ── HOW ── */
+    .how {
+      padding: 100px 60px;
+      background: var(--warm-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .how-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 56px;
+    }
+
+    .step {
+      padding: 0 28px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .step-num {
+      font-family: 'Fraunces', serif;
+      font-size: 48px;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 120px 60px;
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(32px, 4.5vw, 56px);
+      color: var(--cream);
+      margin: 0 auto 16px;
+      letter-spacing: -1.5px;
+      max-width: 560px;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.45);
+      font-size: 15px;
+      margin-bottom: 40px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .btn-white {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 16px 40px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .hero { padding: 150px 24px 80px; }
+      .services { padding: 80px 24px; }
+      .services-two { grid-template-columns: 1fr; }
+      .how { padding: 80px 24px; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .step { padding: 0; }
+      .step::after { display: none; }
+      .cta-section { padding: 80px 24px; }
+      footer { flex-direction: column; gap: 6px; text-align: center; padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Zikrr<span>.</span></a>
+    <a href="#kontakt" class="nav-cta">Kontakt</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Sie kochen. Wir bringen die <em>Gaste.</em></h1>
+    <p class="hero-sub">
+      Google Maps, Instagram, Bewertungen — wir ubernehmen Ihr komplettes Online-Marketing. Sie konzentrieren sich aufs Kochen.
+    </p>
+    <a href="#kontakt" class="btn-primary">Kostenlos starten</a>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="leistungen">
+    <div class="section-label">Leistungen</div>
+    <h2>Alles, was Ihr Restaurant online braucht</h2>
+    <div class="services-two">
+      <div class="service-block gmb">
+        <h3>Google Maps</h3>
+        <ul>
+          <li>Profil optimieren und aktuell halten</li>
+          <li>Wochentliche Google Posts</li>
+          <li>Bewertungen personlich beantworten</li>
+          <li>QR-Code Karten fur mehr Bewertungen</li>
+          <li>Monatlicher Bericht</li>
+        </ul>
+      </div>
+      <div class="service-block insta">
+        <h3>Instagram</h3>
+        <ul>
+          <li>2-3 Reels pro Woche</li>
+          <li>Veroffentlichung und Hashtag-Strategie</li>
+          <li>Content-Planung fur Ihren Stil</li>
+          <li>Lokale Reichweite durch Geo-Tags</li>
+          <li>Kontakt zu lokalen Food-Bloggern</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="how" id="ablauf">
+    <div class="how-inner">
+      <div class="section-label">Ablauf</div>
+      <h2>Vier Schritte</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Analyse</h3>
+          <p>Wir schauen uns Ihren Google-Eintrag und Instagram an.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Monatsplan</h3>
+          <p>Welche Inhalte, wann, auf welcher Plattform.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Freigabe</h3>
+          <p>Nichts geht online ohne Ihr OK.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Umsetzung</h3>
+          <p>Wir veroffentlichen und optimieren monatlich.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="kontakt">
+    <h2>Bereit, online sichtbar zu werden?</h2>
+    <p>Erster Monat kostenlos. Keine Vertragsbindung. Begrenzte Platze.</p>
+    <a href="mailto:hello@zikrr.ai" class="btn-white">hello@zikrr.ai</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>&copy; 2026 Zikrr</span>
+    <span>hello@zikrr.ai</span>
+  </footer>
+
+</body>
+</html>
